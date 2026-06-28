@@ -1,0 +1,387 @@
+<div class="site-shell">
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" [style.left.px]="cursorX" [style.top.px]="cursorY"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" [class.scrolled]="isScrolled" aria-label="Primary navigation">
+    <div class="innerWidth nav-container">
+
+      <!-- Brand -->
+      <a class="brand-name" href="#home" (click)="closeMenu()">
+        <span class="brand-v">Veer Solanki</span>
+      </a>
+
+      <!-- Desktop: centered pill nav -->
+      <ul class="nav-menu" role="list">
+        <li *ngFor="let item of navItems">
+          <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+        </li>
+      </ul>
+
+      <!-- Desktop right actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle flexCenter" (click)="toggleTheme()"
+          [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'" type="button">
+          <svg *ngIf="isDark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg *ngIf="!isDark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a class="nav-hire-btn" href="mailto:veerbhadrasingh123@gmail.com">Hire Me</a>
+      </div>
+
+      <!-- Mobile: hamburger -->
+      <button class="menu-toggle" type="button" [class.open]="menuOpen" (click)="toggleMenu()"
+        aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- Mobile drawer backdrop -->
+  <div class="nav-backdrop" [class.visible]="menuOpen" (click)="closeMenu()" aria-hidden="true"></div>
+
+  <!-- Mobile slide-in drawer -->
+  <div class="nav-drawer" [class.open]="menuOpen" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <a class="brand-name" href="#home" (click)="closeMenu()">
+        <span class="brand-v">V</span>eer
+      </a>
+      <button class="drawer-close flexCenter" (click)="closeMenu()" aria-label="Close menu" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="drawer-menu" role="list">
+      <li *ngFor="let item of navItems; let i = index" [style.--i]="i">
+        <a [href]="item.href" (click)="closeMenu()">
+          <span>{{ item.label }}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </li>
+    </ul>
+
+    <div class="drawer-footer">
+      <a class="drawer-hire-btn" href="mailto:veerbhadrasingh123@gmail.com" (click)="closeMenu()">
+        Say Hi 👋 — veerbhadrasingh123&#64;gmail.com
+      </a>
+
+      <div class="drawer-socials">
+        <a href="https://github.com/veerbhadrasolanki" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+          </svg>
+        </a>
+
+
+        <button class="theme-toggle flexCenter drawer-theme-toggle" (click)="toggleTheme()"
+          [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'" type="button">
+          <svg *ngIf="isDark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg *ngIf="!isDark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Hero ── -->
+  <main id="home" class="hero paddings">
+    <div class="hero-mesh" aria-hidden="true"></div>
+
+    <div class="innerWidth hero-container">
+
+      <!-- Left column: all text content -->
+      <div class="hero-left">
+
+        <!-- "Available" badge -->
+        <div class="hero-badge reveal">
+          <span class="hero-badge-dot"></span>
+          Available for new opportunities
+        </div>
+
+        <!-- Headline -->
+        <h1 class="primaryText reveal">
+          Hello <span class="wave-emoji">👋</span>,<br />I'm <span class="hero-name-gradient">Veer Bhadra<br />Singh
+            Solanki.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="secondaryText hero-copy reveal">
+          Full-stack Developer by profession <br />
+          loves to code and build experiences.
+        </p>
+
+        <!-- CTA row -->
+        <div class="hero-cta reveal">
+          <a class="btn-primary" href="mailto:veerbhadrasingh123@gmail.com">Say Hi 👋</a>
+          <a class="btn-secondary" href="#portfolio">View My Work</a>
+        </div>
+
+        <!-- Email -->
+        <a class="hero-email reveal" href="mailto:veerbhadrasingh123@gmail.com">
+          veerbhadrasingh123&#64;gmail.com
+        </a>
+
+        <!-- Stats row -->
+        <div class="hero-stats reveal">
+          <div class="hero-stat">
+            <span class="primaryText">04</span>
+            <span class="secondaryText">Years<br />Experience</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="primaryText">3</span>
+            <span class="secondaryText">Major<br />Projects</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right column: floating portrait -->
+      <div class="hero-right reveal reveal-right">
+        <div class="person-stage" aria-label="Portrait of Veer">
+          <div class="paint-splash" aria-hidden="true"></div>
+          <img src="Veer.png" alt="Veer Bhadra Singh Solanki" />
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tech marquee strip -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>C#</span><span>·</span>
+        <span>Java</span><span>·</span>
+        <span>JavaScript</span><span>·</span>
+        <span>PostgreSQL</span><span>·</span>
+        <span>MySQL</span><span>·</span>
+        <span>.NET</span><span>·</span>
+        <span>ASP.NET MVC</span><span>·</span>
+        <span>ASP.NET Web API</span><span>·</span>
+        <span>Angular</span><span>·</span>
+        <span>Ajax</span><span>·</span>
+        <span>Bootstrap</span><span>·</span>
+        <span>HTML/CSS</span><span>·</span>
+        <span>Devexpress</span><span>·</span>
+        <span>GIT</span><span>·</span>
+        <span>Oracle Agile PLM</span><span>·</span>
+        <span>RabbitMQ</span><span>·</span>
+        <span>Visual Studio 2022</span><span>·</span>
+        <span>Postman</span><span>·</span>
+        <span>Coverity</span><span>·</span>
+        <!-- duplicate for seamless loop -->
+        <span>C#</span><span>·</span>
+        <span>Java</span><span>·</span>
+        <span>JavaScript</span><span>·</span>
+        <span>PostgreSQL</span><span>·</span>
+        <span>MySQL</span><span>·</span>
+        <span>.NET</span><span>·</span>
+        <span>ASP.NET MVC</span><span>·</span>
+        <span>ASP.NET Web API</span><span>·</span>
+        <span>Angular</span><span>·</span>
+        <span>Ajax</span><span>·</span>
+        <span>Bootstrap</span><span>·</span>
+        <span>HTML/CSS</span><span>·</span>
+        <span>Devexpress</span><span>·</span>
+        <span>GIT</span><span>·</span>
+        <span>Oracle Agile PLM</span><span>·</span>
+        <span>RabbitMQ</span><span>·</span>
+        <span>Visual Studio 2022</span><span>·</span>
+        <span>Postman</span><span>·</span>
+        <span>Coverity</span><span>·</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Experience ── -->
+  <section class="work-section paddings" id="experience">
+    <div class="innerWidth work-container">
+
+      <!-- Section header -->
+      <div class="work-header reveal">
+        <div class="work-header-left">
+          <span class="history-kicker">Career History</span>
+          <h2 class="primaryText">My Work Experience</h2>
+        </div>
+        <p class="work-header-desc">
+          From frontend foundations to enterprise application delivery,<br />
+          each role added a sharper layer to the craft.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline">
+        <div class="timeline-spine" aria-hidden="true"></div>
+
+        <article class="timeline-entry reveal" *ngFor="let item of experiences; let i = index"
+          [style.--accent]="item.accent" [style.--i]="i">
+
+          <!-- Node on spine -->
+          <div class="timeline-node" aria-hidden="true">
+            <span class="timeline-node-num">0{{ i + 1 }}</span>
+          </div>
+
+          <!-- Card -->
+          <div class="timeline-card">
+            <div class="timeline-card-inner">
+
+              <!-- Left: identity -->
+              <div class="tl-identity">
+                <div class="tl-logo" [style.background-image]="'url(' + item.logo + ')'" aria-hidden="true"></div>
+                <div class="tl-meta">
+                  <h3 class="tl-role">{{ item.role }}</h3>
+                  <p class="tl-company">{{ item.company }}</p>
+                  <span class="tl-period">{{ item.period }}</span>
+                </div>
+              </div>
+
+              <!-- Divider -->
+              <div class="tl-divider" aria-hidden="true"></div>
+
+              <!-- Right: detail -->
+              <div class="tl-detail">
+                <p>{{ item.detail }}</p>
+              </div>
+
+            </div>
+            <!-- Accent bar at bottom -->
+            <div class="tl-accent-bar" aria-hidden="true"></div>
+          </div>
+
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Technical Skills ── -->
+  <section class="skills-section paddings" id="skills">
+    <div class="innerWidth skills-container">
+      <div class="section-heading skills-heading flexCenter reveal">
+        <div>
+          <span class="history-kicker">Stack</span>
+          <h2 class="primaryText">Technical Skills</h2>
+        </div>
+        <p>Languages, frameworks, databases, and tools I use to build reliable application software.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal" *ngFor="let group of skillGroups" [style.--accent]="group.accent">
+          <div class="skill-card-header">
+            <span class="skill-mark">{{ group.mark }}</span>
+            <h3>{{ group.category }}</h3>
+          </div>
+
+          <div class="skill-tags">
+            <span *ngFor="let skill of group.skills">{{ skill }}</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Portfolio ── -->
+  <section class="portfolio-section paddings" id="portfolio">
+    <div class="innerWidth portfolio-container flexCenter">
+      <div class="section-heading flexCenter reveal">
+        <div>
+          <h2 class="primaryText">My Latest Works</h2>
+          <p>Perfect solution for digital experience</p>
+        </div>
+        <a class="explore-link" href="https://github.com/veerbhadrasolanki" target="_blank" rel="noreferrer">
+          Explore More Works
+        </a>
+      </div>
+
+      <div class="showcase-grid flexCenter">
+        <article class="project-card reveal" *ngFor="let project of projects">
+          <div class="project-visual" [class]="project.visual">
+            <div class="window-bar">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="visual-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.tagline }}</p>
+            <span>{{ project.stack }}</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer-section paddings" id="contact">
+    <div class="innerWidth footer-container reveal">
+      <nav class="footer-links" aria-label="Social links">
+        <a href="mailto:veerbhadrasingh123@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/veerbhadrasolanki/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/veerbhadrasolanki" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://twitter.com/VeerBhadra081" target="_blank" rel="noreferrer">Twitter</a>
+      </nav>
+      <p class="footer-credit">
+        Made with ❤️ and
+        <span class="angular-mark" aria-label="Angular" title="Angular">
+          <svg viewBox="0 0 256 272" aria-hidden="true">
+            <defs>
+              <linearGradient id="angularLogoGradient" x1="16" x2="240" y1="136" y2="136"
+                gradientUnits="userSpaceOnUse">
+                <stop stop-color="#dd0031" />
+                <stop offset="1" stop-color="#c3002f" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#angularLogoGradient)" d="M128 0 16 40l17.1 148.3L128 272l94.9-83.7L240 40 128 0z" />
+            <path fill="#fff"
+              d="M128 32 57.5 190h26.3l14.2-35.6h59.9l14.2 35.6h26.4L128 32zm20.5 100.5h-41L128 83.3l20.5 49.2z" />
+          </svg>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+</div>
+
+<router-outlet />

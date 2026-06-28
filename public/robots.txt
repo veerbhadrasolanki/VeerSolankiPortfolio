@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /accenture.webp
+Disallow: /php.png
+Disallow: /secure.jpg
